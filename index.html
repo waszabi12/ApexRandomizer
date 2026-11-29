@@ -425,44 +425,47 @@
 
         // Challenge logika
         const challengesList = [
-            { title: "One-Handed", description: "You can only carry one gun the entire match.", rarity: "rare" },
+            { title: "One-Handed", description: "You can only carry one gun the entire match.(Choose before dropping)", rarity: "rare" },
             { title: "Small Boi", description: "You can only use Shield Cells and Syringes!", rarity: "rare" },
             { title: "Single and Ready to Mingle", description: "If your gun allows single-fire mode, you must use it!", rarity: "rare" },
             { title: "Copycat", description: "You must swap your weapon every single time you find a death box.", rarity: "rare" },
-            { title: "No Scope", description: "You cannot attach any optics (scopes) to your weapons. Strip them all off!", rarity: "rare" },
+            { title: "No Scope", description: "You can't attach any optics (scopes) to your weapons. Strip them all off!", rarity: "rare" },
             { title: "Anger Issues", description: "You can only open doors by kicking them!", rarity: "rare" },
             { title: "Matchmaker", description: "You gotta have two of the same gun! (your choice tho)", rarity: "rare" },
-            { title: "Graverobber", description: "You can only get non weapon loot from deathboxes! (heals, attachments, ammo...)", rarity: "rare" },
-            { title: "Respect the Dead", description: "You cant loot deathboxes!", rarity: "rare" },
-            { title: "Thrifty", description: "You cannot reload manually! (only dry-fire reload)", rarity: "rare" },
-            { title: "Big Iron", description: "Hipfire only!", rarity: "rare" },
+            { title: "Graverobber", description: "You can only get loot from deathboxes! (except weapons and ammo)", rarity: "rare" },
+            { title: "Respect the Dead", description: "You can't loot deathboxes!", rarity: "rare" },
+            { title: "Thrifty", description: "You can't reload manually! (only dry-fire reload)", rarity: "rare" },
             { title: "Storm Chaser", description: "You can only go into the current ring, after taking damage from the storm!", rarity: "rare" },
             { title: "Social Distancing", description: "You must stay 100 meters away from your teammates! (outside combat)", rarity: "rare" },
-            { title: "Curse of Binding", description: "You cannot drop items from your inventory!", rarity: "rare" },
+            { title: "Curse of Binding", description: "You can't drop items from your inventory!", rarity: "rare" },
             { title: "Pushover", description: "You have to interact with every replicator, evo harvester and class specific interactables!", rarity: "rare" },
+            { title: "Executioner", description: "You have to use your finisher on every enemy you down!", rarity: "rare" },
+            { title: "Short sighted", description: "You can't ping anything!", rarity: "rare" },
             
-            { title: "Executioner", description: "You have to use your finisher on every enemy you down!", rarity: "epic" },
             { title: "Quick Draw", description: "When your ultimate is ready, you gotta use it immediately!", rarity: "epic" },
             { title: "Masochist", description: "No health healing! (only from abilities)", rarity: "epic" },
-            { title: "Exhibitionism", description: "You cannot use Shield Cells or Batteries. Health heals only (and shield swaps)!", rarity: "epic" },
+            { title: "Big Iron", description: "Hipfire only!", rarity: "epic" },
+            { title: "Exhibitionism", description: "You can't use Shield Cells or Batteries. Health heals only (and shield swaps)!", rarity: "epic" },
             { title: "Picky Eater", description: "You can only use purple or higher tier attachments! (scopes included)", rarity: "epic" },
             { title: "20/20 Vision", description: "Everytime you find a scope of higher range you have to equip it! (1x->2x->3x->2-4x->...)", rarity: "epic" },
             { title: "Kingsley", description: "Only one attachment per weapon!", rarity: "epic" },
-            { title: "Rush E", description: "Gotta always be in the ring! (if not, cant shoot/loot)", rarity: "epic" },
+            { title: "Rush E", description: "Gotta always be in the ring! (if not, can't shoot/loot)", rarity: "epic" },
             { title: "Ripcord", description: "Once you fire a weapon, you have to shoot continuously until the mag is empty!", rarity: "epic" },
             { title: "Home is Where the Heart is", description: "You can only loot lootboxes at your starting POI!", rarity: "epic" },
-            { title: "One by One", description: "After every kill you have minus one backpack slot! (you can put something in it that you cant use)", rarity: "epic" },
+            { title: "One by One", description: "After every kill you have minus one backpack slot! (you can put something in it that you can't use)", rarity: "epic" },
+            { title: "Germophobe", description: "Can't touch opened bins, opened doors or deathboxes!", rarity: "epic" },
+            { title: "\"It's over Anakin!\"", description: "You can only shoot at enemies from highground!", rarity: "epic" },
             
             { title: "Early Bird", description: "You're the Jumpmaster and you immediately drop!", rarity: "legendary" },
             { title: "Bipolar Pacifist", description: "No shooting allowed until top 10 squads! (melee, grenades, or abilities are allowed)", rarity: "legendary" },
             { title: "UNO", description: "You can only have one stack of EVERYTHING! (ammo, shields, heals, and grenades...)", rarity: "legendary" },
-            { title: "Ground Floor", description: "You are not allowed to use ziplines, jump towers, portals, or movement abilities vertically.", rarity: "legendary" },
-            { title: "Homeschooled", description: "You can only use the gray backpack!", rarity: "legendary" },
+            { title: "Ground Floor", description: "You are not allowed to use ziplines, jump towers, portals, or vertical movement abilities! (Octane jump, Horizon tactical, etc...)", rarity: "legendary" },
+            { title: "Homeschooled", description: "You can only use the gray backpack! (the default one)", rarity: "legendary" },
             
             { title: "Sneaky Shit", description: "Crouched walk only!", rarity: "mythic" },
             { title: "Newcastle", description: "Newcastle...", rarity: "mythic" },
             { title: "Reborn", description: "You can only use Phoenix Kits to heal! (healing abilities are allowed)", rarity: "mythic" },
-            { title: "Silent Assassin", description: "Voice chat mute: You cannot speak or make callouts to your teammates.", rarity: "mythic" }
+            { title: "Silent Assassin", description: "Voice chat mute: You can't speak or make callouts to your teammates.", rarity: "mythic" }
         ];
 
         // --- CHALLENGE ROLL (Minden egyes lépésnél az aktuális kihívás ritkasági színével villogva áll meg pontosan) ---
@@ -537,7 +540,7 @@
     </script>
 
     <footer style="text-align: center; margin-top: 3rem; color: #64748b; font-size: 0.8rem; border-top: 1px solid #1f2937; padding-top: 1rem;">
-        Apex Legends Randomizer &bull; @MadeBySzabi &bull; <span style="color: #94a3b8;">v1.3.2</span>
+        Apex Legends Randomizer &bull; @MadeBySzabi &bull; <span style="color: #94a3b8;">v1.3.3</span>
     </footer>
 </body>
 </html>
